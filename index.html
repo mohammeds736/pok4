@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Jaafar Al-Sayed Poker — تسجيل</title>
+<style>
+  :root{
+    --bg:#0b0f14;
+    --accent:#f6c84c;
+    --glow: 0 0 12px rgba(246,200,76,0.9);
+    --card:#fff;
+    --muted:#9aa4b2;
+  }
+  *{box-sizing:border-box;font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif}
+  body{margin:0; background: radial-gradient(ellipse at 20% 10%, #0f1720 0%, #071017 40%, #03060a 100%); color:#e6eef6; min-height:100vh; overflow:hidden}
+  /* Container */
+  .wrap{display:flex;gap:24px;padding:28px;height:100vh;align-items:center;justify-content:center}
+  /* Left: auth card */
+  .auth{
+    width:420px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border-radius:14px;padding:22px;box-shadow: 0 8px 30px rgba(0,0,0,0.6); position:relative;overflow:hidden;
+  }
+  /* Animated logo */
+  .logo{
+    display:flex;align-items:center;gap:12px;padding-bottom:8px;
+  }
+  .logo .badge{
+    width:64px;height:64px;border-radius:50%;background:conic-gradient(from 200deg, #ffd26a, #ffb55b, #ffd26a);
+    display:flex;align-items:center;justify-content:center;color:#111;font-weight:700;font-size:18px;
+    box-shadow: var(--glow);
+    transform-origin:center; animation:spin 8s linear infinite;
+  }
+  @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .logo h1{margin:0;font-size:20px;letter-spacing:0.6px}
+  .logo p{margin:0;font-size:12px;color:var(--muted)}
+  /* form */
+  form{margin-top:12px;display:grid;gap:10px}
+  .row{display:flex;gap:8px}
+  input, select, button, textarea{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+  input::placeholder{color:rgba(230,238,246,0.5)}
+  .small{font-size:12px;color:var(--muted)}
+  .file-row{display:flex;gap:8px;align-items:center}
+  .file-preview{width:64px;height:44px;border-radius:6px;background:#061017;border:1px dashed rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px}
+  .btn{background:linear-gradient(90deg,#ffd26a,#ffb55b);color:#111;border:none;padding:10px;border-radius:10px;cursor:pointer;font-weight:700;box-shadow:var(--glow)}
+  .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+  .hint{font-size:12px;color:var(--muted)}
+  /* Right: preview / table */
+  .preview{
+    width:640px;height:640px; border-radius:18px; padding:18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 10px 50px rgba(0,0,0,0.6); position:relative; overflow:hidden;
+  }
+  /* Poker table */
+  .table-area{width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center}
+  .table{
+    width:520px;height:320px;border-radius:50%;background: radial-gradient(circle at 30% 20%, #2b4b2b, #16421a 40%, #0a1b0a 100%);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.7), inset 0 6px 18px rgba(255,255,255,0.02);
+    display:flex;align-items:center;justify-content:center;position:relative; transform: rotate(-3deg);
+    animation:tableFloat 6s ease-in-out infinite;
+  }
+  @keyframes tableFloat{0%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-6px)}100%{transform:rotate(-2deg) translateY(0)}}
+  .table .logo-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--accent);font-weight:800;text-align:center;filter:drop-shadow(0 4px 12px rgba(246,200,76,0.45))}
+  .player-seat{position:absolute;width:110px;height:50px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.05));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff}
+  .seat-1{top:18px;left:50%;transform:translateX(-50%)}
+  .seat-2{bottom:22px;left:18px}
+  .seat-3{bottom:22px;right:18px}
+  .cards{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);display:flex;gap:10px}
+
+  .card{width:60px;height:84px;border-radius:8px;background:white;color:#111;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+  /* floating gold poker-bubbles */
+  .bubble{position:absolute;opacity:0.95;filter:drop-shadow(0 8px 20px rgba(255,200,70,0.12))}
+  .bubble svg{fill:gold}
+  /* bottom controls */
+  .controls{position:absolute;left:0;right:0;bottom:12px;display:flex;gap:10px;justify-content:center}
+  .control-btn{padding:10px 16px;border-radius:10px;border:none;cursor:pointer;background:rgba(255,255,255,0.03);color:var(--muted)}
+  .glow{box-shadow:var(--glow);border:1px solid rgba(255,255,255,0.06);color:#111;background:linear-gradient(90deg,#ffd26a,#ffb55b)}
+  /* small utilities */
+  .lang{position:absolute;top:16px;right:16px}
+  .sound{position:absolute;top:16px;left:16px}
+  /* responsive */
+  @media(max-width:1100px){.wrap{flex-direction:column;padding:16px}.preview{width:92vw;height:62vh}.auth{width:92vw}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="auth" id="authCard">
+    <div class="logo">
+      <div class="badge" id="animBadge">J</div>
+      <div>
+        <h1 id="brandTitle">Jaafar Al-Sayed Poker</h1>
+        <p class="small" id="brandTag">سجل دخولك للعب — مرحباً بك</p>
+      </div>
+    </div>
+
+    <form id="regForm">
+      <div class="row">
+        <input id="firstName" placeholder="الاسم الأول" required />
+        <input id="lastName" placeholder="الاسم الأخير" required />
+      </div>
+
+      <input id="email" type="email" placeholder="البريد الإلكتروني" required />
+      <div class="row">
+        <select id="countrySelect" aria-label="الدولة"></select>
+        <div style="flex:1;display:flex;">
+          <input id="phone" placeholder="رقم الجوال" style="flex:1" required />
+        </div>
+      </div>
+
+      <div class="file-row">
+        <div style="flex:1">
+          <label class="small">نوع الهوية</label>
+          <select id="idType">
+            <option value="id">بطاقة شخصية</option>
+            <option value="passport">جواز سفر</option>
+          </select>
+        </div>
+        <div style="width:140px;">
+          <label class="small">رفع الهوية</label>
+          <input id="idFile" type="file" accept="image/*" />
+        </div>
+        <div class="file-preview" id="idPreview">لا توجد</div>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div style="flex:1">
+          <label class="small">سيلفي للتحقق الحيوي</label>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn secondary" id="openCam">فتح الكاميرا</button>
+            <button type="button" class="btn secondary" id="captureSelfie">التقاط</button>
+          </div>
+        </div>
+        <div class="file-preview" id="selfiePreview">لا توجد</div>
+      </div>
+
+      <div class="small" id="livenessHint">بعد التقاط السيلفي، اضغط محاكاة تحقق الحيوي لتحريك الرأس</div>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button type="button" id="doLiveness" class="btn secondary">محاكاة تحقق حيوي</button>
+        <button type="submit" class="btn">إنشاء الحساب</button>
+      </div>
+      <div style="margin-top:8px" class="small">بعد التسجيل سيُرسل كود التحقق إلى البريد (سيظهر في الكونسول مبدئياً).</div>
+    </form>
+
+    <!-- hidden video -->
+    <video id="video" width="320" height="240" autoplay muted playsinline style="display:none"></video>
+    <canvas id="canvas" style="display:none"></canvas>
+  </div>
+
+  <div class="preview" id="previewArea">
+    <div class="lang">
+      <select id="langSelect" title="اختر اللغة">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+      </select>
+    </div>
+    <div class="sound">
+      <button id="toggleSound" class="btn secondary">صوت</button>
+    </div>
+
+    <div class="table-area" id="tableArea">
+      <div class="table" id="pokerTable">
+        <div class="logo-center">
+          <div style="font-size:18px">Jaafar Al-Sayed</div>
+
+          <div style="font-size:12px">POKER</div>
+        </div>
+
+        <div class="player-seat seat-1">الخصم 1</div>
+        <div class="player-seat seat-2">أنت</div>
+        <div class="player-seat seat-3">الخصم 2</div>
+
+        <div class="cards" id="cardsZone">
+          <!-- cards go here -->
+        </div>
+
+      </div>
+
+      <!-- decorative bubbles -->
+      <div class="bubble" style="left:6%;top:8%;transform:rotate(-12deg);width:64px;height:64px;">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.3 4.7L19 8l-3.5 3 0.8 5L12 14l-4.3 2 0.8-5L5 8l4.7-1.3L12 2z"/></svg>
+      </div>
+      <div class="bubble" style="right:4%;top:18%;transform:rotate(8deg);width:96px;height:96px;opacity:0.9">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.3 4.7L19 8l-3.5 3 0.8 5L12 14l-4.3 2 0.8-5L5 8l4.7-1.3L12 2z"/></svg>
+      </div>
+      <div class="bubble" style="right:14%;bottom:12%;transform:rotate(-20deg);width:48px;height:48px;opacity:0.95">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.3 4.7L19 8l-3.5 3 0.8 5L12 14l-4.3 2 0.8-5L5 8l4.7-1.3L12 2z"/></svg>
+      </div>
+
+      <div class="controls">
+        <button class="control-btn" id="btnDeal">بدء الجولة</button>
+        <button class="control-btn" id="btnBet">رهان</button>
+        <button class="control-btn" id="btnFold">سحب</button>
+        <button class="control-btn" id="btnReset">إعادة الجولة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ========== Simple data and utilities ========== */
+const countries = [
+  {code:'+1', name:'United States'}, {code:'+44', name:'United Kingdom'}, {code:'+20', name:'Egypt'},
+  {code:'+966', name:'Saudi Arabia'}, {code:'+971', name:'UAE'}, {code:'+962', name:'Jordan'},
+  {code:'+216', name:'Tunisia'}, {code:'+212', name:'Morocco'}, {code:'+213', name:'Algeria'},
+  {code:'+971', name:'United Arab Emirates'} // sample list; expand as needed
+];
+const countrySelect = document.getElementById('countrySelect');
+countries.forEach(c=> {
+  const opt = document.createElement('option');
+  opt.value = c.code; opt.textContent = `${c.name} (${c.code})`; countrySelect.appendChild(opt);
+});
+
+/* ========== Camera / selfie and simple liveness simulation ========== */
+const video = document.getElementById('video');
+const canvas = document.getElementById('canvas');
+const openCamBtn = document.getElementById('openCam');
+const captureBtn = document.getElementById('captureSelfie');
+const selfiePreview = document.getElementById('selfiePreview');
+let stream=null;
+openCamBtn.addEventListener('click', async ()=>{
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}, audio:false});
+    video.srcObject = stream;
+    video.style.display = 'block';
+    alert('الكاميرا مفعلة — اضغط "التقاط" لالتقاط صورة سيلفي.');
+  }catch(e){
+    alert('تعذر فتح الكاميرا: '+e.message);
+  }
+});
+captureBtn.addEventListener('click', ()=>{
+  if(!stream){ alert('افتح الكاميرا أولاً'); return; }
+  const w = video.videoWidth, h = video.videoHeight;
+  canvas.width=w; canvas.height=h;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(video,0,0,w,h);
+  const data = canvas.toDataURL('image/png');
+  selfiePreview.style.backgroundImage = `url(${data})`;
+  selfiePreview.style.backgroundSize='cover';
+  selfiePreview.textContent='';
+  // stop camera to simulate privacy
+  stream.getTracks().forEach(t=>t.stop()); video.style.display='none'; stream=null;
+});
+
+/* Liveness simulation: ask user to click directions sequence */
+const livenessBtn = document.getElementById('doLiveness');
+livenessBtn.addEventListener('click', async ()=>{
+  // simple simulated liveness: ask 4 moves
+  const seq = ['لأعلى','لأسفل','لليمين','لليسار'];
+  let ok = true;
+  for(const step of seq){
+    const r = confirm('حرك رأسك '+step+' ثم اضغط OK لمحاكاة الكشف');
+    if(!r){ ok=false; break; }
+  }
+  if(ok) alert('تم التحقق الحيوي بنجاح (محاكاة)');
+  else alert('فشل التحقق الحيوي (محاكاة)');
+});
+
+/* ========== ID upload preview ========== */
+const idFile = document.getElementById('idFile');
+const idPreview = document.getElementById('idPreview');
+
+idFile.addEventListener('change', ()=>{
+  const f = idFile.files && idFile.files[0];
+  if(!f){ idPreview.textContent='لا توجد'; idPreview.style.backgroundImage=''; return; }
+  const reader = new FileReader();
+  reader.onload = e => { idPreview.style.backgroundImage = `url(${e.target.result})`; idPreview.style.backgroundSize='cover'; idPreview.textContent=''; }
+  reader.readAsDataURL(f);
+});
+
+/* ========== Simple registration flow (LocalStorage) ========== */
+const regForm = document.getElementById('regForm');
+regForm.addEventListener('submit', (ev)=>{
+  ev.preventDefault();
+  const user = {
+    firstName: document.getElementById('firstName').value.trim(),
+    lastName: document.getElementById('lastName').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    country: document.getElementById('countrySelect').value,
+    phone: document.getElementById('phone').value.trim(),
+    idType: document.getElementById('idType').value,
+    createdAt: new Date().toISOString()
+  };
+  // store selfie and id file (base64) if available (demo only)
+  try{
+    if(idFile.files[0]){
+      const reader = new FileReader();
+      reader.onload = e => {
+        user.idData = e.target.result;
+        // selfie in preview
+        const bg = selfiePreview.style.backgroundImage;
+        if(bg && bg.startsWith('url(')){ user.selfie = bg.slice(5,-2); }
+        saveUser(user);
+      };
+      reader.readAsDataURL(idFile.files[0]);
+    } else {
+      const bg = selfiePreview.style.backgroundImage;
+      if(bg && bg.startsWith('url(')){ user.selfie = bg.slice(5,-2); }
+      saveUser(user);
+    }
+  }catch(e){
+    console.error(e); saveUser(user);
+  }
+});
+
+function saveUser(user){
+  // in real app: upload securely to server, perform matching via backend services
+  const key = 'jaafar_users';
+  const arr = JSON.parse(localStorage.getItem(key) || '[]');
+  arr.push(user);
+  localStorage.setItem(key, JSON.stringify(arr));
+  // simulate email verification: generate code and log to console
+  const code = Math.floor(100000 + Math.random()*900000);
+  console.log('Verification code for', user.email, ':', code);
+  const entered = prompt('تم إنشاء الحساب. إدخل كود التحقق (كشف مُسجل في console)'); // demo
+  if(String(entered) === String(code)){
+    alert('تم التحقق! سيتم تحويلك للوحة اللعبة.');
+    showLoggedInView(user);
+  } else {
+    alert('كود غير صحيح. (في هذا العرض التجريبي يمكنك إعادة التسجيل أو تفقد الكونسول)');
+  }
+}
+
+/* ========== Simple logged-in view actions ========== */
+function showLoggedInView(user){
+  document.getElementById('authCard').style.display='none';
+  // add glowing effect to table center
+  const center = document.querySelector('.logo-center');
+  center.innerHTML = `<div style="font-size:20px">Jaafar Al-Sayed</div><div style="font-size:12px">POKER — مرحباً ${user.firstName}</div>`;
+  center.style.color='var(--accent)';
+  center.style.filter='drop-shadow(0 8px 24px rgba(246,200,76,0.6))';
+  // add coin bubbles and sound
+  playSound('login');
+}
+
+/* ========== Simple card dealing simulation ========== */
+const btnDeal = document.getElementById('btnDeal');
+const cardsZone = document.getElementById('cardsZone');
+btnDeal.addEventListener('click', ()=>{
+  dealRound();
+});
+
+function dealRound(){
+  cardsZone.innerHTML='';
+  const deck = makeDeck();
+  shuffle(deck);
+  // give 2 cards to player (center) visually
+  const c1 = makeCardElem(deck.pop());
+  const c2 = makeCardElem(deck.pop());
+  cardsZone.appendChild(c1); cardsZone.appendChild(c2);
+  animateDeal([c1,c2]);
+  playSound('deal');
+}
+
+function makeDeck(){
+  const suits = ['♠','♥','♦','♣'];
+  const ranks = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+  const d = [];
+  suits.forEach(s => ranks.forEach(r=> d.push({r,s,code:r+s})));
+  return d;
+}
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+}
+function makeCardElem(card){
+  const el = document.createElement('div'); el.className='card'; el.textContent = card.r + card.s;
+  return el;
+}
+function animateDeal(items){
+  items.forEach((it, idx)=>{
+    it.style.transform = 'translateY(-200px) scale(0.6) rotate(' + (idx?8:-8) + 'deg)';
+    it.style.opacity = '0';
+    setTimeout(()=>{ it.style.transition='transform 700ms cubic-bezier(.2,.9,.2,1), opacity 300ms'; it.style.transform='translateY(0) scale(1) rotate(0)'; it.style.opacity='1'; }, 100 + idx*180);
+  });
+}
+
+/* ========== controls: bet / fold / reset ========== */
+document.getElementById('btnBet').addEventListener('click', ()=>{ playSound('click'); alert('تم وضع رهان (محاكاة)'); });
+document.getElementById('btnFold').addEventListener('click', ()=>{ playSound('click'); alert('انسحاب (محاكاة)'); });
+document.getElementById('btnReset').addEventListener('click', ()=>{ cardsZone.innerHTML=''; playSound('reset'); });
+
+/* ========== basic sounds (data URIs simple beeps) ========== */
+const sounds = {
+  click: 'data:audio/wav;base64,//uQZAAAAAAAAAAAAAAAAAAAA...', // placeholder tiny base64 — replace in real app
+  deal: 'data:audio/wav;base64,//uQZAAAAAAAAAAAAAAAAAAAA...',
+  login: 'data:audio/wav;base64,//uQZAAAAAAAAAAAAAAAAAAAA...',
+  reset: 'data:audio/wav;base64,//uQZAAAAAAAAAAAAAAAAAAAA...'
+};
+let soundOn = true;
+document.getElementById('toggleSound').addEventListener('click', ()=>{ soundOn=!soundOn; alert('الصوت: '+(soundOn?'مفعل':'معطل')); });
+
+function playSound(name){
+  if(!soundOn) return;
+  try{
+    const src = sounds[name];
+    if(!src) return;
+    const a = new Audio(src); a.play().catch(()=>{});
+  }catch(e){}
+}
+
+/* ========== language switching (demo) ========== */
+const strings = {
+  ar: {login:'سجل دخولك للعب — مرحباً بك', emailSent:'سيظهر كود التحقق في الكونسول'},
+  en: {login:'Sign in to play — Welcome', emailSent:'Verification code will be printed to console'},
+  fr: {login:'Connectez-vous pour jouer — Bienvenue', emailSent:'Le code de vérification sera affiché dans la console'}
+};
+document.getElementById('langSelect').addEventListener('change', (e)=>{
+  const l = e.target.value;
+  document.getElementById('brandTag').textContent = strings[l].login;
+});
+
+/* ========== small visual polish: floating bubbles animation ========== */
+/* randomly animate bubbles */
+const bubbles = document.querySelectorAll('.bubble');
+bubbles.forEach((b,i)=>{
+  const dur = 8000 + i*2500;
+  b.animate([
+    { transform: b.style.transform + ' translateY(0) scale(1)', opacity:1 },
+    { transform: b.style.transform + ' translateY(-40px) scale(1.08)', opacity:0.9 },
+    { transform: b.style.transform + ' translateY(0) scale(1)', opacity:1 }
+  ], {duration:dur, iterations:Infinity, direction:'alternate', easing:'ease-in-out', delay: i*200});
+});
+
+/* ========== end of demo ========= */
+</script>
+</body>
+</html>
